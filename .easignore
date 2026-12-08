@@ -1,0 +1,11 @@
+.git/
+.build/
+DerivedData/
+node_modules/
+ios/Pods/
+*.ipa
+*.p12
+*.mobileprovision
+.env*
+Tests/
+docs/

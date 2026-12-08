@@ -1,0 +1,8 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "base": { "ios": { "scheme": "GEDRLiDARSketch" } },
+    "simulator": { "extends": "base", "ios": { "simulator": true, "buildConfiguration": "Debug" } },
+    "device": { "extends": "base", "distribution": "internal", "ios": { "buildConfiguration": "Release" } }
+  }
+}

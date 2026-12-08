@@ -1,0 +1,33 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+3E6DA3FC3B56009BB458A099 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GEDRLiDARSketch/App.swift"; sourceTree = "<group>"; };
+E5D6FDC2161783D3AF7E69C1 = { isa = PBXBuildFile; fileRef = 3E6DA3FC3B56009BB458A099; };
+3FACEFD76C9BF2F201241491 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GEDRLiDARSketch/Core/Models.swift"; sourceTree = "<group>"; };
+D22E089F4C74029492FBF57E = { isa = PBXBuildFile; fileRef = 3FACEFD76C9BF2F201241491; };
+2BFF83C43971CC8E3153EA5B = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GEDRLiDARSketch/PlanDrawing.swift"; sourceTree = "<group>"; };
+379E7DB9B97AEDD6B4FE8299 = { isa = PBXBuildFile; fileRef = 2BFF83C43971CC8E3153EA5B; };
+CEAC421A3729ECCFAD98DBD1 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GEDRLiDARSketch/ProjectStore.swift"; sourceTree = "<group>"; };
+934CE7D4F1B1576053463AAE = { isa = PBXBuildFile; fileRef = CEAC421A3729ECCFAD98DBD1; };
+75BCA3FE86763794C173BF60 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GEDRLiDARSketch/Reports.swift"; sourceTree = "<group>"; };
+77100C195737C9B755CFABE0 = { isa = PBXBuildFile; fileRef = 75BCA3FE86763794C173BF60; };
+E37A2F6724E261E4BE7DEF12 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GEDRLiDARSketch/RoomAdapter.swift"; sourceTree = "<group>"; };
+868C17F7A109030755BECB13 = { isa = PBXBuildFile; fileRef = E37A2F6724E261E4BE7DEF12; };
+A81889C283F582E99DED0CDF = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GEDRLiDARSketch/ScanCoordinator.swift"; sourceTree = "<group>"; };
+ADE245DFBD9441CD17378C94 = { isa = PBXBuildFile; fileRef = A81889C283F582E99DED0CDF; };
+3685E330EC5277A9DD5661C6 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = GEDRLiDARSketch/Assets.xcassets; sourceTree = "<group>"; };
+716E9590E60B3AFA6E62BF18 = { isa = PBXBuildFile; fileRef = 3685E330EC5277A9DD5661C6; };
+7D1043473D55BFA90E8530D3 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = GEDRLiDARSketch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+FBDC4F23F93125BBEEAE800C = { isa = PBXGroup; children = (7D1043473D55BFA90E8530D3,); name = Products; sourceTree = "<group>"; };
+B28B7AF69320201D1CF206EB = { isa = PBXGroup; children = (3E6DA3FC3B56009BB458A099,3FACEFD76C9BF2F201241491,2BFF83C43971CC8E3153EA5B,CEAC421A3729ECCFAD98DBD1,75BCA3FE86763794C173BF60,E37A2F6724E261E4BE7DEF12,A81889C283F582E99DED0CDF,3685E330EC5277A9DD5661C6,FBDC4F23F93125BBEEAE800C,); sourceTree = "<group>"; };
+BCE16DD0260827ECF338C787 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (E5D6FDC2161783D3AF7E69C1,D22E089F4C74029492FBF57E,379E7DB9B97AEDD6B4FE8299,934CE7D4F1B1576053463AAE,77100C195737C9B755CFABE0,868C17F7A109030755BECB13,ADE245DFBD9441CD17378C94,); runOnlyForDeploymentPostprocessing = 0; };
+7561BFB015D8F536760CB671 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+0189424A5A60FED329FA868E = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (716E9590E60B3AFA6E62BF18,); runOnlyForDeploymentPostprocessing = 0; };
+AB52CB08E0FDF02BF6C67C33 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; };
+59E1BEE911F66DA37FEBACDC = { isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = com.gedrestimators.lidarsketch; INFOPLIST_FILE = GEDRLiDARSketch/Info.plist; GENERATE_INFOPLIST_FILE = NO; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks"); SWIFT_EMIT_LOC_STRINGS = YES; }; };
+5283471FF90C511CFE244FFF = { isa = XCBuildConfiguration; name = Release; buildSettings = { CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_COMPILATION_MODE = wholemodule; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; }; };
+F4C425279CD5DDD18FD6DC6D = { isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = com.gedrestimators.lidarsketch; INFOPLIST_FILE = GEDRLiDARSketch/Info.plist; GENERATE_INFOPLIST_FILE = NO; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks"); SWIFT_EMIT_LOC_STRINGS = YES; }; };
+640DC9EFD529235A8D9E2727 = { isa = XCConfigurationList; buildConfigurations = (AB52CB08E0FDF02BF6C67C33,5283471FF90C511CFE244FFF,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+976B52545947CA66FD9EF2A4 = { isa = XCConfigurationList; buildConfigurations = (59E1BEE911F66DA37FEBACDC,F4C425279CD5DDD18FD6DC6D,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+0E8A3AD980EC179856012B7E = { isa = PBXNativeTarget; buildConfigurationList = 976B52545947CA66FD9EF2A4; buildPhases = (BCE16DD0260827ECF338C787,7561BFB015D8F536760CB671,0189424A5A60FED329FA868E,); buildRules = (); dependencies = (); name = GEDRLiDARSketch; productName = GEDRLiDARSketch; productReference = 7D1043473D55BFA90E8530D3; productType = "com.apple.product-type.application"; };
+98F54143AB4E86B28C3AFEE0 = { isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = 640DC9EFD529235A8D9E2727; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en,Base); mainGroup = B28B7AF69320201D1CF206EB; productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = ""; targets = (0E8A3AD980EC179856012B7E,); };
+}; rootObject = 98F54143AB4E86B28C3AFEE0; }

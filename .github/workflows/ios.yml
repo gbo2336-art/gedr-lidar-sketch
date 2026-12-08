@@ -1,0 +1,19 @@
+name: Native iOS checks
+on:
+  workflow_dispatch:
+jobs:
+  compile-and-test:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record toolchain
+        run: xcodebuild -version
+      - name: Validate project
+        run: node scripts/verify.cjs
+      - name: Test real Swift quantity code
+        run: swift test
+      - name: Build simulator without signing
+        run: xcodebuild -project ios/GEDRLiDARSketch.xcodeproj -scheme GEDRLiDARSketch -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
+      - name: Build device code without signing
+        run: xcodebuild -project ios/GEDRLiDARSketch.xcodeproj -scheme GEDRLiDARSketch -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath DerivedDataDevice CODE_SIGNING_ALLOWED=NO build

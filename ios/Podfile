@@ -1,0 +1,4 @@
+platform :ios, '17.0'
+project 'GEDRLiDARSketch.xcodeproj'
+target 'GEDRLiDARSketch' do
+end
