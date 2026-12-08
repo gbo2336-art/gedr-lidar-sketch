@@ -1,6 +1,6 @@
 # Physical iPhone validation — release gate
 
-Status: NOT RUN. Do not treat simulated plans or a successful build as a scan validation.
+Physical-device status: NOT RUN. Core Swift tests and unsigned simulator/device compilation passed in [GitHub run #1](https://github.com/gbo2336-art/gedr-lidar-sketch/actions/runs/48185351357) on December 8, 2026. Do not treat simulated plans or a successful build as a scan validation.
 
 Record app revision/build, iPhone model, iOS version/build, SDK/Xcode, battery level, environment and tester. Save test results beside the build record; do not commit homeowner data to source control.
 

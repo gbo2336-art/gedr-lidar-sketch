@@ -1,6 +1,6 @@
 # GEDR LiDAR Sketch
 
-Separate native iOS source project for GEDR property measurement. **Development build candidate, not a compiled or device-validated app.** GEDR Field Photos was not opened or changed.
+Separate native iOS source project for GEDR property measurement. **Native compilation and core tests passed; signing and physical-device validation remain pending.** GEDR Field Photos was not opened or changed.
 
 ## Implemented source
 
@@ -17,9 +17,9 @@ Separate native iOS source project for GEDR property measurement. **Development 
 
 **Passed on Windows:** deterministic Xcode project generation; JSON parsing; 30 Xcode object IDs and references; all 7 source files; shared scheme; bundle identity consistency; camera permission; 1024px opaque RGB app icon.
 
-**Written but not run:** five Swift XCTest cases covering concave floor area, overlapping opening deductions, sill/flood-cut intersection, clipping, imperial rounding, edited geometry, and JSON roundtrip. The tests execute the same Swift core used by the app.
+**Passed on GitHub macOS CI, December 8, 2026:** `swift test`, unsigned Debug simulator build and unsigned Release iPhone build. [Native iOS checks #1](https://github.com/gbo2336-art/gedr-lidar-sketch/actions/runs/48185351357) succeeded for revision `3ba61fe10bc3f72a1e8539e4f6ca4e659932709e`, with 58 seconds total workflow duration. The runner used Xcode 26.6 and iOS SDK 26.5. The five XCTest cases exercise the same Swift quantity core used by the app.
 
-**Not yet performed:** Xcode compilation, native UI rendering, EAS project creation or build, signing, installation, physical scanning, PDF visual inspection, or performance testing. No paid service was started. No developer account was purchased. No Expo credentials were accessed.
+**Not yet performed:** native UI runtime/rendering checks, EAS project creation or build, signing, installation, physical scanning, PDF visual inspection, or performance testing. The CI run used the account's included compute allowance; no purchase or Apple enrollment was made. No Expo credentials were accessed. The compile-only workflow does not retain an installable app artifact.
 
 The reported iOS version is 27.0.1; this has not been independently verified. The app targets iOS 17+. Confirm the phone's version/build and choose a compatible installed Xcode/SDK for device testing. A simulator cannot validate LiDAR scanning.
 
