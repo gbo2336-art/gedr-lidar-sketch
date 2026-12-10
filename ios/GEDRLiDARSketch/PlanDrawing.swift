@@ -32,6 +32,20 @@ enum PlanDrawing {
                 let label = Units.dimension(wall.length)
                 label.draw(at:CGPoint(x:(a.x+b.x)/2+5,y:(a.y+b.y)/2+5),withAttributes:[.font:UIFont.monospacedDigitSystemFont(ofSize:10,weight:.medium),.foregroundColor:UIColor.darkGray,.backgroundColor:UIColor.white.withAlphaComponent(0.85)])
             }
+            for (index,item) in (room.contractor?.inventory ?? []).enumerated() {
+                let c = p(item.center)
+                context.saveGState(); context.translateBy(x:c.x,y:c.y); context.rotate(by:CGFloat(item.rotation))
+                let box = CGRect(x:-item.width*scale/2,y:-item.depth*scale/2,width:item.width*scale,height:item.depth*scale)
+                context.setFillColor(UIColor.lightGray.withAlphaComponent(0.25).cgColor); context.fill(box)
+                context.setStrokeColor(UIColor.gray.cgColor); context.setLineWidth(1); context.stroke(box); context.restoreGState()
+                "F\(index+1)".draw(at:c,withAttributes:[.font:UIFont.systemFont(ofSize:9),.foregroundColor:UIColor.darkGray])
+            }
+            for (index,record) in (room.contractor?.records ?? []).enumerated() {
+                guard let point = record.planPoint, point.x.isFinite, point.y.isFinite else { continue }
+                let c = p(point)
+                context.setFillColor(UIColor.systemRed.cgColor); context.fillEllipse(in:CGRect(x:c.x-4,y:c.y-4,width:8,height:8))
+                "N\(index+1)".draw(at:CGPoint(x:c.x+5,y:c.y),withAttributes:[.font:UIFont.boldSystemFont(ofSize:10),.foregroundColor:UIColor.systemRed])
+            }
         }
         context.restoreGState()
     }

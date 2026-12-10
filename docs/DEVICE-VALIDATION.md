@@ -1,3 +1,5 @@
+> December 9 contractor update: the historical CI pass below covers only the December 8 baseline. Updated native builds, eleven Swift tests, UI rendering and device tests remain pending. Start with [CONTRACTOR-HANDOFF.md](CONTRACTOR-HANDOFF.md).
+
 # Physical iPhone validation — release gate
 
 Physical-device status: NOT RUN. Core Swift tests and unsigned simulator/device compilation passed in [GitHub run #1](https://github.com/gbo2336-art/gedr-lidar-sketch/actions/runs/48185351357) on December 8, 2026. Do not treat simulated plans or a successful build as a scan validation.

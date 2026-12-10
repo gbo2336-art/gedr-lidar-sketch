@@ -1,3 +1,5 @@
+> December 9 contractor update: the historical CI pass below covers only the December 8 baseline. Updated native builds, eleven Swift tests, UI rendering and device tests remain pending. Start with [CONTRACTOR-HANDOFF.md](CONTRACTOR-HANDOFF.md).
+
 # Build and install from Windows
 
 ## Current state

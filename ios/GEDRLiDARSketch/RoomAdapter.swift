@@ -33,6 +33,35 @@ enum RoomAdapter {
         if surfaces.contains(where: { surface in !raw.walls.contains(where: { $0.identifier == surface.parentIdentifier }) }) {
             warnings.append("Unassigned opening omitted from deductions; verify openings manually.")
         }
-        return Room(id:raw.identifier,name:name,story:raw.story,walls:walls,floors:floors,warnings:Array(Set(warnings)).sorted())
+        var contractor = ContractorRoom()
+        contractor.inventory = raw.objects.map { object in
+            let category: String
+            switch object.category {
+            case .storage: category = "Storage / cabinet candidate"
+            case .refrigerator: category = "Refrigerator"
+            case .stove: category = "Stove"
+            case .oven: category = "Oven"
+            case .dishwasher: category = "Dishwasher"
+            case .washerDryer: category = "Washer / dryer"
+            case .sink: category = "Sink"
+            case .toilet: category = "Toilet"
+            case .bathtub: category = "Bathtub"
+            case .fireplace: category = "Fireplace"
+            case .stairs: category = "Stairs"
+            default: category = String(describing:object.category)
+            }
+            let confidence: String
+            switch object.confidence {
+            case .high: confidence = "High"
+            case .medium: confidence = "Medium"
+            case .low: confidence = "Low"
+            @unknown default: confidence = "Unknown"
+            }
+            return InventoryItem(id:object.identifier,category:category,label:category,width:Double(object.dimensions.x),
+                depth:Double(object.dimensions.z),height:Double(object.dimensions.y),center:point(.zero,object.transform),
+                rotation:atan2(Double(object.transform.columns.0.z),Double(object.transform.columns.0.x)),
+                source:"RoomPlan",confidence:confidence)
+        }
+        return Room(id:raw.identifier,name:name,story:raw.story,walls:walls,floors:floors,warnings:Array(Set(warnings)).sorted(),contractor:contractor)
     }
 }

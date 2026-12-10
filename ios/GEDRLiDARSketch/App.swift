@@ -1,5 +1,6 @@
 import SwiftUI
 import QuickLook
+import UniformTypeIdentifiers
 
 extension Color {
     static let navy = Color(red:0.07,green:0.16,blue:0.28)
@@ -14,6 +15,7 @@ extension Color {
 struct ProjectList: View {
     @EnvironmentObject private var store:ProjectStore
     @State private var newProject = false
+    @State private var importing = false
     var body: some View {
         NavigationStack {
             List {
@@ -22,7 +24,7 @@ struct ProjectList: View {
                         Image(systemName:"viewfinder").font(.largeTitle)
                         Text("GEDR LiDAR Sketch").font(.title2.bold())
                         Text("PROPERTY MEASUREMENTS").font(.caption).tracking(2)
-                        Text("Native room capture. Connected plans. Restoration quantities.").font(.subheadline)
+                        Text("Native room capture. Connected plans. General contracting.").font(.subheadline)
                     }.padding(.vertical,20).foregroundStyle(.white)
                 }.listRowBackground(Color.navy)
                 Section("Homeowner projects") {
@@ -38,9 +40,13 @@ struct ProjectList: View {
                     }
                 }
                 if let error = store.error { Section { Text(error).foregroundStyle(.red) } }
+                Section { Button("Restore Project Backup") { importing = true }.disabled(!store.writable) }
             }.navigationTitle("GEDR").navigationDestination(for:UUID.self) { ProjectDetail(id:$0) }
                 .toolbar { Button { newProject = true } label: { Label("New Property",systemImage:"plus") }.disabled(!store.writable) }
                 .sheet(isPresented:$newProject) { NewProject() }.scrollContentBackground(.hidden).background(Color.canvas)
+                .fileImporter(isPresented:$importing,allowedContentTypes:[.json]) { result in
+                    do { try store.restoreBackup(from:result.get()) } catch { store.error = error.localizedDescription }
+                }
         }
     }
 }
@@ -76,6 +82,9 @@ struct ProjectDetail: View {
     @State private var urls:[URL] = []
     @State private var modelURL: URL?
     @State private var editing: RoomEditSelection?
+    @State private var contractorEditing: RoomEditSelection?
+    @State private var manualRoom = false
+    @State private var projectSettings = false
     @State private var merging = false
     @State private var error:String?
     var project:PropertyProject? { store.projects.first { $0.id == id } }
@@ -86,11 +95,13 @@ struct ProjectDetail: View {
                     Text(project.homeowner).font(.title2.bold())
                     Text(project.address).foregroundStyle(.secondary)
                     Button { scanning = true } label: { Label("Start Native Scan",systemImage:"viewfinder") }.buttonStyle(.borderedProminent)
+                    Button("Add Manual Room") { manualRoom = true }
+                    Button("Project Details & Report Heading") { projectSettings = true }
                     Text("Keep scanning open between rooms to connect them. A new scan starts a separate group.").font(.caption).foregroundStyle(.secondary)
                 }
                 ForEach(Array(project.groups.enumerated()),id:\.element.id) { groupIndex, group in
-                    Section("Scan group \(groupIndex+1) · \(group.merged ? "Connected" : "Saved rooms")") {
-                        if !group.merged {
+                    Section("Group \(groupIndex+1) · \(group.manual == true ? "Manual room" : (group.merged ? "Connected" : "Saved rooms"))") {
+                        if !group.merged && group.manual != true {
                             Button(merging ? "Connecting…" : "Connect Saved Rooms") {
                                 merging = true
                                 Task {
@@ -115,6 +126,7 @@ struct ProjectDetail: View {
                                     if !room.warnings.isEmpty { Label("Measurements need review",systemImage:"exclamationmark.triangle").font(.caption).foregroundStyle(.orange) }
                                 }
                             }
+                            Button("\(room.name) · Contractor Workspace") { contractorEditing = RoomEditSelection(groupID:group.id,room:room) }
                         }
                         if let file = group.modelFile {
                             Button("View Original 3D Capture") {
@@ -128,6 +140,10 @@ struct ProjectDetail: View {
                     Button { do { urls = try Reports.export(project); share = true } catch { self.error = error.localizedDescription } }
                         label: { Label("Share PDF & CSV Report",systemImage:"square.and.arrow.up") }.disabled(project.groups.flatMap(\.rooms).isEmpty)
                     Text(Reports.assumptions).font(.caption).foregroundStyle(.secondary)
+                    Button("Share Full Project Backup") {
+                        do { urls = [try store.exportBackup(project)]; share = true } catch { self.error = error.localizedDescription }
+                    }
+                    Text("Backups include photos, notes and original captures. Keep a copy in Files or another location you choose. No automatic upload or subscription.").font(.caption)
                 }
                 if let error { Text(error).foregroundStyle(.red) }
             }
@@ -135,6 +151,18 @@ struct ProjectDetail: View {
             .fullScreenCover(isPresented:$scanning) { NavigationStack { ScannerScreen(scanner:ScanCoordinator(store:store,projectID:id)) } }
             .sheet(isPresented:$share) { ShareFiles(urls:urls) }
             .quickLookPreview($modelURL)
+            .sheet(isPresented:$manualRoom) {
+                ManualRoomView { room in
+                    guard var p = project else { throw CocoaError(.fileNoSuchFile) }
+                    p.groups.append(ScanGroup(rooms:[room],manual:true)); try store.save(p)
+                }
+            }
+            .sheet(isPresented:$projectSettings) {
+                if let project { ProjectSettings(project:project) { try store.save($0) } }
+            }
+            .sheet(item:$contractorEditing) { selection in
+                ContractorWorkspace(room:selection.room) { updated in try saveRoom(updated,groupID:selection.groupID) }
+            }
             .sheet(item:$editing) { selection in
                 RoomEditor(room:selection.room) { updated in
                     guard var p = project, let g = p.groups.firstIndex(where: { $0.id == selection.groupID }),
@@ -142,6 +170,11 @@ struct ProjectDetail: View {
                     p.groups[g].rooms[r] = updated; try store.save(p)
                 }
             }
+    }
+    private func saveRoom(_ room:Room,groupID:UUID) throws {
+        guard var p = project, let g = p.groups.firstIndex(where:{ $0.id == groupID }),
+              let r = p.groups[g].rooms.firstIndex(where:{ $0.id == room.id }) else { throw CocoaError(.fileNoSuchFile) }
+        p.groups[g].rooms[r] = room; try store.save(p)
     }
 }
 struct RoomEditSelection: Identifiable { var id:UUID { room.id }; var groupID:UUID; var room:Room }
@@ -190,7 +223,7 @@ struct RoomEditor: View {
                               room.walls.allSatisfy({ wall in wall.openings.allSatisfy { o in
                                   [o.width,o.height,o.bottom,o.offset].allSatisfy(\.isFinite) && o.width > 0 && o.height > 0 && o.bottom >= 0 && o.offset >= 0 && o.offset <= wall.length
                               } }) else { error = "Check room name and opening dimensions."; return }
-                        do { room.edited = true; try save(room); dismiss() } catch { self.error = error.localizedDescription }
+                        do { room.edited = true; room.clearVerification(); try save(room); dismiss() } catch { self.error = error.localizedDescription }
                     }
                 }
             }.onAppear {

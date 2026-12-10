@@ -3,7 +3,7 @@
     "name": "GEDR LiDAR Sketch",
     "slug": "gedr-lidar-sketch",
     "owner": "gedrestimators-team",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "ios": { "bundleIdentifier": "com.gedrestimators.lidarsketch" }
   }
 }

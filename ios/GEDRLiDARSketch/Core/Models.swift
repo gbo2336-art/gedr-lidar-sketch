@@ -29,6 +29,7 @@ struct Room: Codable, Identifiable {
     var floors: [[Point]]
     var warnings: [String] = []
     var edited = false
+    var contractor: ContractorRoom? // Optional so existing projects continue to decode.
     var floorArea: Double { floors.reduce(0) { $0 + Geometry.area($1) } }
     var points: [Point] { walls.flatMap { [$0.start, $0.end] } + floors.flatMap { $0 } }
     mutating func resize(width: Double, depth: Double, height: Double) {
@@ -50,7 +51,7 @@ struct Room: Codable, Identifiable {
             }
             walls[i].height = height
         }
-        floors = floors.map { $0.map(scale) }; edited = true
+        floors = floors.map { $0.map(scale) }; edited = true; clearVerification()
     }
 }
 struct ScanGroup: Codable, Identifiable {
@@ -59,6 +60,7 @@ struct ScanGroup: Codable, Identifiable {
     var rooms: [Room] = []
     var merged = false
     var modelFile: String?
+    var manual: Bool?
 }
 struct PropertyProject: Codable, Identifiable {
     var id = UUID()
@@ -66,6 +68,8 @@ struct PropertyProject: Codable, Identifiable {
     var address: String
     var updated = Date()
     var groups: [ScanGroup] = []
+    var reportBrand: String?
+    var scope: String?
 }
 enum Units {
     static let feetPerMeter = 3.280839895013123
